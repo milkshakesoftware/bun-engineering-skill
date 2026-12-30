@@ -76,4 +76,36 @@ describe("deterministic simulation", () => {
     recur();
     await expect(sim.runUntilEmpty(3)).rejects.toThrow(/max steps/);
   });
+
+  test("actors can await sim.sleep without stalling the pump", async () => {
+    const sim = new Simulation(42);
+    const seen: number[] = [];
+    sim.schedule(0, "waiter", async () => {
+      seen.push(sim.clock.now());
+      await sim.sleep(5);
+      seen.push(sim.clock.now());
+    });
+    sim.schedule(2, "peer", () => {
+      seen.push(sim.clock.now());
+    });
+    await sim.runUntilEmpty();
+    expect(seen).toEqual([0, 2, 5]);
+    expect(sim.clock.now()).toBe(5);
+  });
+
+  test("actors can await a bridged clock.schedule timer", async () => {
+    const sim = new Simulation(7);
+    let done = false;
+    sim.schedule(0, "waiter", () =>
+      new Promise<void>((resolve) => {
+        sim.clock.schedule(4, () => {
+          done = true;
+          resolve();
+        });
+      }),
+    );
+    await sim.runUntilEmpty();
+    expect(done).toBe(true);
+    expect(sim.clock.now()).toBe(4);
+  });
 });
