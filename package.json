@@ -1,0 +1,21 @@
+{
+  "name": "bun-engineering-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent skill: rigorous TypeScript engineering practices for Bun",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "bun lint",
+    "test": "bun test --coverage tests",
+    "check:io": "bun run scripts/check-io-boundary.ts",
+    "verify": "bun run scripts/verify.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "fast-check": "^4.5.3",
+    "typescript": "^5.9.3"
+  }
+}

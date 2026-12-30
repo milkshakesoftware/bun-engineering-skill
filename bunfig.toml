@@ -1,0 +1,15 @@
+[test]
+coverage = true
+coverageThreshold = { lines = 0.8, functions = 0.8 }
+coverageReporter = ["text"]
+coveragePathIgnorePatterns = [
+  "skills/**",
+  "scripts/**",
+  "tests/fixtures/**",
+  # Thin host wrappers — contract smoke tests cover them; avoid async timer flakes in coverage.
+  "src/adapters/system-clock.ts",
+  "src/adapters/system-random.ts",
+]
+
+[lint.rules]
+"no-console" = "off"
