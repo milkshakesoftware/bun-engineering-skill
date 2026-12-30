@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+dist/
+*.log
+.DS_Store
+.agents/
+.claude/
+skills-lock.json
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.bun/
